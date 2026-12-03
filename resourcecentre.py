@@ -155,6 +155,12 @@ def go():
 
     print("Good bye.")
 
+def print_header(message):
+ print("")
+ print("==============================================")
+ print(message)
+ print("==============================================")
+
 
 
 
