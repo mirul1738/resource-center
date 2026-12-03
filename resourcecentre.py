@@ -13,13 +13,20 @@ l = [
     ["L003", "HP Pavilion Plus 14", "Yes", ""],
 ]
 
+MENU_MIN = 0
+MENU_MAX = 5
+TYPE_CAMERA = 1
+TYPE_LAPTOP = 2
+AVAILABLE = "Yes"
+LOANED = "No"
+
+
 def count_available(items): 
     count = 0 
     for item in items: 
         if item[2] == "Yes": 
             count = count + 1 
     return count
-
 
 
 def menu():
