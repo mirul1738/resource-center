@@ -49,111 +49,24 @@ def menu():
 
 
 def go():
-    x = menu()
-    while x != 0:
-
-        if x == 1:
-            print("")
-            print("==============================================")
-            print("Add an item")
-            print("==============================================")
-            print("\nItem types:")
-            print("1. Digital Camera")
-            print("2. Laptop")
-            t = int(input("Enter option to select item type >"))
-            if t == 1:
-                tag = input("Enter asset tag >")
-                desc = input("Enter description >")
-                c.append([tag, desc, "Yes", ""])
-                print("Digital camera added.")
-            elif t == 2:
-                tag = input("Enter asset tag >")
-                desc = input("Enter description >")
-                l.append([tag, desc, "Yes", ""])
-                print("Laptop added.")
-            else:
-                print("Invalid item type.")
-
-        elif x == 2:
-            print("")
-            print("==============================================")
-            print("Display available items")
-            print("==============================================")
-            for i in c:
-                if i[2] == "Yes":
-                    print(i[0], i[1])
-            for i in l:
-                if i[2] == "Yes":
-                    print(i[0], i[1])
-
-        elif x == 3:
-            print("")
-            print("==============================================")
-            print("Loan an item")
-            print("==============================================")
-            print("\nItem types:")
-            print("1. Digital Camera")
-            print("2. Laptop")
-            t = int(input("Enter option to select item type >"))
-            if t == 1:
-                for i in c:
-                    if i[2] == "Yes":
-                        print(i[0], i[1])
-                tag = input("Enter asset tag >")
-                d = input("Enter due date >")
-                for i in c:
-                    if i[0] == tag:
-                        if i[2] == "Yes":
-                            i[2] = "No"
-                            i[3] = d
-                            print("Camera", tag, "loaned out.")
-            elif t == 2:
-                for i in l:
-                    if i[2] == "Yes":
-                        print(i[0], i[1])
-                tag = input("Enter asset tag >")
-                d = input("Enter due date >")
-                for i in l:
-                    if i[0] == tag:
-                        if i[2] == "Yes":
-                            i[2] = "No"
-                            i[3] = d
-                            print("Laptop", tag, "loaned out.")
-            else:
-                print("Invalid item type.")
-
-        elif x == 4:
-            print("")
-            print("==============================================")
-            print("Return an item")
-            print("==============================================")
-            print("\nItem types:")
-            print("1. Digital Camera")
-            print("2. Laptop")
-            t = int(input("Enter option to select item type >"))
-            if t == 1:
-                tag = input("Enter asset tag >")
-                for i in c:
-                    if i[0] == tag:
-                        i[2] = "Yes"
-                        i[3] = ""
-                        print("Camera", tag, "returned.")
-            elif t == 2:
-                tag = input("Enter asset tag >")
-                for i in l:
-                    if i[0] == tag:
-                        i[2] = "Yes"
-                        i[3] = ""
-                        print("Laptop", tag, "returned.")
-            else:
-                print("Invalid item type.")
-
-        else:
-            print("Invalid choice.")
-
-        x = menu()
-
+    choice = menu()
+    while choice != 0:
+        if choice == 1:
+            add_item()
+        elif choice == 2:
+            display_items()
+        elif choice == 3:
+            loan_item()
+        elif choice == 4:
+           return_item()
+ 
+        elif choice == 5:
+            display_counts()
+    else:
+        print("Invalid choice.")
+        choice = menu()
     print("Good bye.")
+
 
 def print_header(message):
  print("")
